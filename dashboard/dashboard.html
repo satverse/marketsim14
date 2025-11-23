@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stock Dashboard</title>
+<link rel="stylesheet" href="../src/output.css">
+</head>
+<style>
+/* Background overlay */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Popup Box */
+.modal-content {
+  background: white;
+  width: 350px;
+  padding: 20px;
+  border-radius: 10px;
+  font-family: sans-serif;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Close Button */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Buttons */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.cancel-btn, .confirm-btn {
+  padding: 10px 15px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+
+.confirm-btn {
+  background: #00ADEF;
+  color: white;
+}
+</style>
+
+<body class="flex bg-[#F5F7FA] min-h-screen">
+
+<!-- Sidebar -->
+<aside class="w-16 bg-[#fcfdff] text-white flex flex-col items-center py-6 space-y-8">
+
+    <!-- Logout Button (Icon Style) -->
+    <button onclick="logout()" class="mt-2">
+        <img src="../assets/logout.png" alt="logout" class="h-11 w-11 opacity-80 hover:opacity-100 transition">
+    </button>
+
+    <!-- Dashboard Icons -->
+    <div onclick="window.location.href='index.html'" class="text-2xl cursor-pointer">
+        <img src="../assets/dashboardimg.png" alt="dashboard" class="h-11 w-11 m-2">
+    </div>
+
+    <div onclick="window.location.href='../dashboard/dashboard.html'" class="text-2xl active:bg-[#008080] rounded-xl cursor-pointer">
+        <img src="../assets/home.png" alt="home" class="h-8 w-8 m-2">
+    </div>
+
+    <div onclick="window.location.href='../portfolio/portfolio.html'" class="text-2xl active:bg-[#008080] rounded-xl cursor-pointer">
+        <img src="../assets/portfolio.png" alt="portfolio" class="h-9 w-9 m-2">
+    </div>
+
+    <div onclick="window.location.href='../history/history.html'" class="text-2xl active:bg-[#008080] rounded-xl cursor-pointer">
+        <img src="../assets/history.png" alt="history" class="h-9 w-9 m-2">
+    </div>
+
+</aside>
+
+
+<!-- Main Content -->
+<main class="flex-1 p-8">
+    <h1 class="text-2xl font-semibold mb-6">Dashboard</h1>
+
+    <!-- Summary Cards -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white p-6 rounded-lg shadow">
+        <p class="text-gray-500 text-sm">Cash Balance</p>
+        <p class="text-2xl font-bold mt-2">₹1,00,000.00</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow">
+        <p class="text-gray-500 text-sm">Portfolio Value</p>
+        <p class="text-2xl font-bold mt-2">₹52,022.50</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow">
+        <p class="text-gray-500 text-sm">Total P/L</p>
+        <p class="text-green-600 text-xl font-bold mt-2">₹722.50 (1.41%)</p>
+    </div>
+    </div>
+
+    <!-- Market Overview -->
+    <div class="bg-white rounded-lg shadow p-6">
+    <h2 class="text-lg font-semibold mb-1">Market Overview</h2>
+    <p class="text-gray-500 text-sm mb-4">Live market data. Click Buy or Sell to trade.</p>
+
+    <div class="overflow-x-auto">
+  <table class="min-w-full text-left border-collapse">
+  <thead>
+    <tr class="border-b">
+      <th class="py-2 text-gray-600 font-medium">Company</th>
+      <th class="py-2 text-gray-600 font-medium">Price</th>
+      <th class="py-2 text-gray-600 font-medium">Change</th>
+      <th class="py-2 text-gray-600 font-medium">Actions</th>
+    </tr>
+  </thead>
+  <tbody class="text-sm">
+
+    <!-- APPLE -->
+    <tr class="cmp border-b hover:bg-gray-50">
+      <td class="py-3">
+        <div>Apple Inc.</div>
+        <div class="cmpnm text-gray-400 text-xs">AAPL</div>
+      </td>
+      <td class="cp font-semibold">$227.16</td>
+      <td class="change text-green-600 font-semibold">▲ 0.82%</td>
+      <td>
+        <button class="openModal px-3 py-1 border border-green-600 text-green-600 rounded-md mr-2 hover:bg-green-600 hover:text-white transition"
+          data-symbol="AAPL"
+          data-name="Apple Inc."
+          data-price="227.16">Buy</button>
+
+        <button class="px-3 py-1 border border-red-600 text-red-600 rounded-md hover:bg-red-600 hover:text-white transition">Sell</button>
+      </td>
+    </tr>
+
+    <!-- MICROSOFT -->
+    <tr class="cmp border-b hover:bg-gray-50">
+      <td class="py-3">
+        <div>Microsoft Corporation</div>
+        <div class="cmpnm text-gray-400 text-xs">MSFT</div>
+      </td>
+      <td class="cp font-semibold">$421.52</td>
+      <td class="change text-red-600 font-semibold">▼ -0.34%</td>
+      <td>
+        <button class="openModal px-3 py-1 border border-green-600 text-green-600 rounded-md mr-2 hover:bg-green-600 hover:text-white"
+          data-symbol="MSFT"
+          data-name="Microsoft Corporation"
+          data-price="421.52">Buy</button>
+
+        <button class="px-3 py-1 border border-red-600 text-red-600 rounded-md hover:bg-red-600 hover:text-white">Sell</button>
+      </td>
+    </tr>
+
+    <!-- AMAZON -->
+    <tr class="cmp border-b hover:bg-gray-50">
+    <td class="py-3">
+        <div>Amazon.com Inc.</div>
+        <div class="cmpnm text-gray-400 text-xs">AMZN</div>
+    </td>
+    <td class="cp font-semibold">$175.83</td>
+    <td class="change text-green-600 font-semibold">▲ 0.64%</td>
+    <td>
+        <button class="openModal px-3 py-1 border border-green-600 text-green-600 rounded-md mr-2 hover:bg-green-600 hover:text-white"
+        data-symbol="AMZN"
+        data-name="Amazon.com Inc."
+        data-price="175.83">Buy</button>
+
+        <button class="px-3 py-1 border border-red-600 text-red-600 rounded-md hover:bg-red-600 hover:text-white">Sell</button>
+    </td>
+    </tr>
+
+    <!-- GOOGLE -->
+    <tr class="cmp border-b hover:bg-gray-50">
+    <td class="py-3">
+        <div>Alphabet Inc. (Google)</div>
+        <div class="cmpnm text-gray-400 text-xs">GOOGL</div>
+        </td>
+        <td class="cp font-semibold">$168.42</td>
+        <td class="change text-green-600 font-semibold">▲ 1.12%</td>
+        <td>
+            <button class="openModal px-3 py-1 border border-green-600 text-green-600 rounded-md mr-2 hover:bg-green-600 hover:text-white"
+            data-symbol="GOOGL"
+            data-name="Alphabet Inc. (Google)"
+            data-price="168.42">Buy</button>
+
+            <button class="px-3 py-1 border border-red-600 text-red-600 rounded-md hover:bg-red-600 hover:text-white">Sell</button>
+        </td>
+        </tr>
+
+        <!-- TESLA -->
+        <tr class="cmp border-b hover:bg-gray-50">
+        <td class="py-3">
+            <div>Tesla Inc.</div>
+            <div class="cmpnm text-gray-400 text-xs">TSLA</div>
+        </td>
+        <td class="cp font-semibold">$253.40</td>
+        <td class="change text-red-600 font-semibold">▼ -0.76%</td>
+        <td>
+            <button class="openModal px-3 py-1 border border-green-600 text-green-600 rounded-md mr-2 hover:bg-green-600 hover:text-white"
+            data-symbol="TSLA"
+            data-name="Tesla Inc."
+            data-price="253.40">Buy</button>
+
+            <button class="px-3 py-1 border border-red-600 text-red-600 rounded-md hover:bg-red-600 hover:text-white">Sell</button>
+        </td>
+        </tr>
+
+        <!-- META -->
+        <tr class="cmp border-b hover:bg-gray-50">
+        <td class="py-3">
+            <div>Meta Platforms Inc.</div>
+            <div class="cmpnm text-gray-400 text-xs">META</div>
+        </td>
+        <td class="cp font-semibold">$466.91</td>
+        <td class="change text-green-600 font-semibold">▲ 1.29%</td>
+        <td>
+            <button class="openModal px-3 py-1 border border-green-600 text-green-600 rounded-md mr-2 hover:bg-green-600 hover:text-white"
+            data-symbol="META"
+            data-name="Meta Platforms Inc."
+            data-price="466.91">Buy</button>
+
+            <button class="px-3 py-1 border border-red-600 text-red-600 rounded-md hover:bg-red-600 hover:text-white">Sell</button>
+        </td>
+        </tr>
+
+        <!-- NVIDIA -->
+        <tr class="cmp hover:bg-gray-50">
+        <td class="py-3">
+            <div>NVIDIA Corporation</div>
+            <div class="cmpnm text-gray-400 text-xs">NVDA</div>
+        </td>
+        <td class="cp font-semibold">$1220.34</td>
+        <td class="change text-green-600 font-semibold">▲ 2.15%</td>
+        <td>
+            <button class="openModal px-3 py-1 border border-green-600 text-green-600 rounded-md mr-2 hover:bg-green-600 hover:text-white"
+            data-symbol="NVDA"
+            data-name="NVIDIA Corporation"
+            data-price="1220.34">Buy</button>
+
+            <button class="px-3 py-1 border border-red-600 text-red-600 rounded-md hover:bg-red-600 hover:text-white">Sell</button>
+        </td>
+        </tr>
+
+    </tbody>
+</table>
+
+    </div>
+    </div>
+
+    <!--pop-up-->
+<!-- Modal Background -->
+    <div id="modal" class="modal">
+    <!-- Modal Box -->
+    <div class="modal-content">
+        <span id="closeModal" class="close">&times;</span>
+
+        <h2>Buy Reliance Industries (RELIANCE)</h2>
+        <p>Current Price: ₹3,546.77</p>
+
+        <label>Quantity</label>
+        <input type="number" id="qty" min="1" value="1">
+
+        <p id="max">Max you can buy: 27 shares</p>
+
+        <h3>Total Cost: <span id="cost">₹3,546.77</span></h3>
+
+        <div class="footer">
+        <button class="cancel-btn">Cancel</button>
+        <button class="confirm-btn" id="confirm-btn">Confirm Buy</button>
+        </div>
+    </div>
+    </div>
+</main>
+<script type="module" src="dashboard.js">
+</script>
+
+</body>
+</html>
+
+
+

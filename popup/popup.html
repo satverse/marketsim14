@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <!-- Buy Button -->
+    <button id="openModal" class="buy-btn">Buy</button>
+
+    <!-- Modal Background -->
+    <div id="modal" class="modal">
+    <!-- Modal Box -->
+    <div class="modal-content">
+        <span id="closeModal" class="close">&times;</span>
+
+        <h2>Buy Reliance Industries (RELIANCE)</h2>
+        <p>Current Price: ₹3,546.77</p>
+
+        <label>Quantity</label>
+        <input type="number" id="qty" min="1" value="1">
+
+        <p id="max">Max you can buy: 27 shares</p>
+
+        <h3>Total Cost: <span id="cost">₹3,546.77</span></h3>
+
+        <div class="footer">
+        <button class="cancel-btn">Cancel</button>
+        <button class="confirm-btn">Confirm Buy</button>
+        </div>
+    </div>
+    </div>
+    <script src="popup.js"></script>
+
+</body>
+</html>

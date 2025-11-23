@@ -1,0 +1,43 @@
+Primary color: Fintech blue (#29ABE2) to convey trust and stability.
+Background color: Light gray (#F5F7FA) for a clean, modern feel.
+Accent color: Teal (#008080) for interactive elements and highlights.
+
+api key-->K73QFATT8U13Z3UM
+
+{
+  "Global Quote": {
+    "01. symbol": "TCS",
+    "02. open": "0.1405",
+    "03. high": "0.1405",
+    "04. low": "0.1405",
+    "05. price": "0.1405",
+    "06. volume": "0",
+    "07. latest trading day": "2025-02-24",
+    "08. previous close": "0.1405",
+    "09. change": "0.0000",
+    "10. change percent": "0.0000%"
+  }
+}
+
+
+
+
+Key	Matlab
+"01. symbol"	        Stock symbol (ticker) — e.g. AAPL (Apple)
+"02. open"	            Aaj market open hone par price
+"03. high"	            Aaj ka sabse high price
+"04. low"	            Aaj ka sabse low price
+"05. price"	            Abhi ka latest market price
+"06. volume"	        Kitne shares trade hue (aaj tak)
+"07. latest             trading day"	Kis date ka data hai
+"08. previous close"	Kal market band hone par price
+"09. change"	        Aaj price me kitna badla
+"10. change percent"	Wo change percentage me
+
+
+
+            <td class="font-semibold">₹1,412.56</td>
+            <td class="text-red-600 font-semibold">▼ -1.31%</td>
+
+            <td class="font-semibold">₹1,123.84</td>
+            <td class="text-green-600 font-semibold">▲ 0.45%</td>

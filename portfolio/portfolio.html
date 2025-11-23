@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Dashboard</title>
+<link rel="stylesheet" href="../src/output.css">
+</head>
+<body class="bg-gray-100 font-inter text-gray-800">
+<div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-16 bg-[#fcfdff] text-white flex flex-col items-center py-6 space-y-8">
+
+        <!-- Logout Button (Icon Style) -->
+        <button onclick="logout()" class="mt-2">
+            <img src="../assets/logout.png" alt="logout" class="h-11 w-11 opacity-80 hover:opacity-100 transition">
+        </button>
+
+        <!-- Dashboard Icons -->
+        <div onclick="window.location.href='index.html'" class="text-2xl cursor-pointer">
+            <img src="../assets/dashboardimg.png" alt="dashboard" class="h-11 w-11 m-2">
+        </div>
+
+        <div onclick="window.location.href='../dashboard/dashboard.html'" class="text-2xl active:bg-[#008080] rounded-xl cursor-pointer">
+            <img src="../assets/home.png" alt="home" class="h-8 w-8 m-2">
+        </div>
+
+        <div onclick="window.location.href='../portfolio/portfolio.html'" class="text-2xl active:bg-[#008080] rounded-xl cursor-pointer">
+            <img src="../assets/portfolio.png" alt="portfolio" class="h-9 w-9 m-2">
+        </div>
+
+        <div onclick="window.location.href='../history/history.html'" class="text-2xl active:bg-[#008080] rounded-xl cursor-pointer">
+            <img src="../assets/history.png" alt="history" class="h-9 w-9 m-2">
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+    <h1 class="text-2xl font-bold mb-1">Portfolio</h1>
+    <p class="text-gray-500 mb-6">An overview of your current stock holdings.</p>
+
+    <div class="bg-white rounded-xl shadow-md border border-gray-200 p-6">
+        <div class="flex justify-between items-center mb-4">
+        <div>
+            <h2 class="text-xl font-semibold">My Portfolio</h2>
+            <p class="text-gray-500 text-sm">An overview of your current stock holdings.</p>
+        </div>
+        </div>
+
+        <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+            <thead>
+            <tr class="text-gray-500 text-left border-b border-gray-200">
+                <th class="pb-3">Stock</th>
+                <th class="pb-3">Quantity</th>
+                <th class="pb-3">Avg. Cost</th>
+                <th class="pb-3">Current Price</th>
+                <th class="pb-3">Market Value</th>
+                <th class="pb-3">Total P/L</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr class="border-b border-gray-100">
+                <td class="py-4">
+                <div class="font-semibold">Reliance Industries</div>
+                <div class="text-gray-500 text-xs">RELIANCE</div>
+                </td>
+                <td class="font-medium">10</td>
+                <td>₹2,850.00</td>
+                <td>₹2,732.21</td>
+                <td>₹27,322.10</td>
+                <td class="text-red-600 font-semibold">
+                -₹1,177.90
+                <div class="text-xs">(-4.13%)</div>
+                <div class="w-28 h-2 bg-gray-100 rounded-full mt-1">
+                    <div class="h-2 bg-blue-400 rounded-full" style="width:34%"></div>
+                </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="py-4">
+                <div class="font-semibold">Infosys</div>
+                <div class="text-gray-500 text-xs">INFY</div>
+                </td>
+                <td class="font-medium">15</td>
+                <td>₹1,520.00</td>
+                <td>₹1,467.02</td>
+                <td>₹22,005.30</td>
+                <td class="text-red-600 font-semibold">
+                -₹794.70
+                <div class="text-xs">(-3.49%)</div>
+                <div class="w-28 h-2 bg-gray-100 rounded-full mt-1">
+                    <div class="h-2 bg-blue-400 rounded-full" style="width:28%"></div>
+                </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+    </main>
+</div>
+<script src="portfolio.js"></script>
+</body>
+</html>

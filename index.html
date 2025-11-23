@@ -1,0 +1,147 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="src/output.css" rel="stylesheet">
+<title>MarketSim</title>
+</head>
+<body class="bg-[#F5F7FA] text-gray-800 font-sans">
+
+<!-- ✅ Navbar -->
+<nav class="flex justify-between items-center px-10 py-3  fixed top-0 left-0 right-0 z-50">
+  <div class="flex items-center space-x-2">
+    <img src="assets/logo.png" alt="logo" class="h-10 w-10">
+    <h1 class="text-[25px] font-semibold">
+      <span class="text-black">Market</span><span class="text-[#29ABE2]">Sim</span>
+    </h1>
+  </div>
+  <div class="flex items-center space-x-3">
+    <button onclick="window.location.href='login/login.html'" class="text-[20px] text-gray-700 hover:text-white hover:bg-[#008080] font-medium transition p-2 rounded-xl">Log In</button>
+    <button onclick="window.location.href='login/login.html'" class="flex items-center gap-1 bg-[#29ABE2] text-white text-[20px] font-medium px-4 py-2 rounded-md hover:bg-[#219fd4] transition">
+      <span>Start Trading</span>
+      <span class="text-[16px]">→</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ✅ Hero Section -->
+<section class="flex flex-col justify-center items-center text-center h-screen px-6 pt-20">
+  <h1 class="text-5xl font-extrabold mb-4 leading-tight">
+    Welcome to <span class="text-[#29ABE2]">MarketSim</span>
+  </h1>
+  <p class="text-gray-600 max-w-2xl mb-8 text-[17px]">
+    The ultimate virtual stock trading simulator. Hone your investment skills, test strategies,
+    and conquer the market without risking a single penny.
+  </p>
+  <button onclick="window.location.href='login/login.html'" class="flex items-center gap-2 bg-[#29ABE2] text-white px-6 py-3 rounded-lg text-[15px] font-medium hover:bg-[#219fd4] transition">
+    <span>Start Trading for Free</span>
+    <span class="text-[18px]">→</span>
+  </button>
+</section>
+
+<!-- ✅ Why Choose MarketSim -->
+<section class="text-center py-20 bg-white h-[90vh]">
+  <h2 class="text-3xl font-extrabold text-gray-900 mb-3">
+    Why Choose <span class="text-[#29ABE2]">MarketSim?</span>
+  </h2>
+  <p class="text-gray-600 mb-12 text-[17px]">
+    Practice trading with zero risk. Master the markets with our powerful simulation tools.
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-5xl mx-auto ">
+    <div class="flex flex-col items-center text-center px-6">
+      <div class="bg-[#29ABE2] rounded-xl p-4 w-14 h-14 flex justify-center items-center mb-4 mt-[10vh]">
+        <span class="text-white text-2xl font-bold">$</span>
+      </div>
+      <h3 class="text-xl font-semibold mb-2">Risk-Free Trading</h3>
+      <p class="text-gray-600">Experiment with trading strategies without risking real money. Start with a virtual balance and learn the ropes.</p>
+    </div>
+
+    <div class="flex flex-col items-center text-center px-6  mt-[10vh]">
+      <div class="bg-[#29ABE2] rounded-xl p-4 w-14 h-14 flex justify-center items-center mb-4">
+        <span class="text-white text-2xl font-bold">📊</span>
+      </div>
+      <h3 class="text-xl font-semibold mb-2">Portfolio Tracking</h3>
+      <p class="text-gray-600">Monitor your investments, track your performance, and analyze your trading history to improve your skills.</p>
+    </div>
+
+    <div class="flex flex-col items-center text-center px-6 mt-[10vh]">
+      <div class="bg-[#29ABE2] rounded-xl p-4 w-14 h-14 flex justify-center items-center mb-4">
+        <span class="text-white text-2xl font-bold">⚡</span>
+      </div>
+      <h3 class="text-xl font-semibold mb-2">Real-Time Data</h3>
+      <p class="text-gray-600">Access up-to-the-minute stock prices and market data to make informed trading decisions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ✅ How It Works -->
+<section class="py-20 bg-[#EAF6FB] text-center">
+  <h2 class="text-3xl font-extrabold text-gray-900 mb-3">How It Works</h2>
+  <p class="text-gray-600 mb-12 text-[17px]">Get started with MarketSim in just three easy steps.</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+    <div class="flex flex-col items-center px-6">
+      <div class="bg-white rounded-full p-5 w-16 h-16 flex justify-center items-center shadow-md mb-4">
+        <span class="text-[#29ABE2] text-2xl font-bold">1</span>
+      </div>
+      <h3 class="text-lg font-semibold mb-2">Create an Account</h3>
+      <p class="text-gray-600">Sign up in seconds and get your virtual portfolio instantly.</p>
+    </div>
+
+    <div class="flex flex-col items-center px-6">
+      <div class="bg-white rounded-full p-5 w-16 h-16 flex justify-center items-center shadow-md mb-4">
+        <span class="text-[#29ABE2] text-2xl font-bold">2</span>
+      </div>
+      <h3 class="text-lg font-semibold mb-2">Get Virtual Cash</h3>
+      <p class="text-gray-600">Start trading with ₹1,00,000 virtual balance — no real money needed.</p>
+    </div>
+
+    <div class="flex flex-col items-center px-6">
+      <div class="bg-white rounded-full p-5 w-16 h-16 flex justify-center items-center shadow-md mb-4">
+        <span class="text-[#29ABE2] text-2xl font-bold">3</span>
+      </div>
+      <h3 class="text-lg font-semibold mb-2">Trade & Learn</h3>
+      <p class="text-gray-600">Buy, sell, and track real-time prices — sharpen your trading skills.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ✅ Testimonials -->
+<section class="py-20 bg-white text-center h-[90vh]">
+  <h2 class="text-4xl font-extrabold text-gray-900 mb-3">What Our Users Say</h2>
+  <p class="text-gray-600 mb-12 text-[20px]">Trusted by aspiring investors across the country.</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+    <div class="bg-[#F5F7FA] rounded-xl p-6 shadow-sm  mt-[10vh]">
+      <p class="text-gray-700 italic mb-4">“MarketSim helped me understand trading before I invested real money. Super intuitive!”</p>
+      <h4 class="font-semibold text-[#29ABE2]">— Rahul S.</h4>
+    </div>
+    <div class="bg-[#F5F7FA] rounded-xl p-6 shadow-sm  mt-[10vh]">
+      <p class="text-gray-700 italic mb-4">“Loved the real-time data! I can practice daily without any risk.”</p>
+      <h4 class="font-semibold text-[#29ABE2]">— Priya K.</h4>
+    </div>
+    <div class="bg-[#F5F7FA] rounded-xl p-6 shadow-sm  mt-[10vh]">
+      <p class="text-gray-700 italic mb-4">“Best platform for beginners to learn market movements easily.”</p>
+      <h4 class="font-semibold text-[#29ABE2]">— Aditya V.</h4>
+    </div>
+  </div>
+</section>
+
+<!-- ✅ Final CTA -->
+<section class="bg-linear-to-r from-[#29ABE2] to-[#0077B6] text-white py-20 text-center h-[50vh]">
+  <h2 class="text-4xl font-extrabold mb-4">Ready to Start Trading Smarter?</h2>
+  <p class="text-lg mb-8 opacity-90">Join thousands of learners improving their trading skills with MarketSim.</p>
+  <button onclick="window.location.href='login/login.html'" class="bg-white text-[#29ABE2] px-8 py-3 rounded-lg font-semibold text-lg hover:bg-gray-100 transition">
+    Start for Free →
+  </button>
+</section>
+
+<!-- ✅ Footer -->
+<footer class="bg-white py-6 text-center text-gray-500 text-sm border-t">
+  © 2025 MarketSim. All rights reserved.
+</footer>
+
+</body>
+</html>
